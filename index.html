@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para una persona especial</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { 
+            color: #d63384; 
+            font-size: 2em;
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        #si { 
+            background-color: #4CAF50; 
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+        #si:hover {
+            background-color: #45a049;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        #no { 
+            background-color: #f44336; 
+            color: white;
+            position: relative;
+            flex: 1;
+            min-width: 120px;
+        }
+        #no:hover {
+            background-color: #da190b;
+        }
+        
+        /* Efecto de corazones flotantes */
+        .heart { 
+            position: absolute; 
+            color: #d63384; 
+            font-size: 20px; 
+            animation: float 4s linear infinite;
+            z-index: 1;
+        }
+        @keyframes float { 
+            0% { 
+                transform: translateY(100vh) rotate(0deg); 
+                opacity: 1;
+            } 
+            100% { 
+                transform: translateY(-10vh) rotate(360deg); 
+                opacity: 0;
+            } 
+        }
+
+        /* Confeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 999;
+        }
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        .confetti.animate {
+            animation: explode 2s ease-out forwards;
+        }
+
+        /* Mensaje de éxito */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            z-index: 1000;
+            pointer-events: none;
+            animation: bounce 0.6s ease-out;
+        }
+        @keyframes bounce {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            .btn {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+            .btn-container {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts"></div>
+
+    <div class="container">
+        <h1>¿Quieres ser mi novia?</h1>
+        <div class="btn-container">
+            <button class="btn" id="si">¡Sí!</button>
+            <button class="btn" id="no">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Contador de intentos para el botón "No"
+        let intentos = 0;
+
+        // Botón "No" que huye de forma más inteligente
+        function moverNo() {
+            intentos++;
+            const btn = document.getElementById('no');
+            
+            let top = Math.random() * 80;
+            let left = Math.random() * 80;
+            
+            btn.style.position = 'fixed';
+            btn.style.top = top + 'vh';
+            btn.style.left = left + 'vw';
+            
+            // Después de varios intentos, se vuelve más rápido
+            if (intentos > 5) {
+                btn.textContent = '¡Aún no! 😏';
+            }
+            if (intentos > 10) {
+                btn.textContent = '¡Vamos! 🥰';
+            }
+            if (intentos > 15) {
+                btn.style.transform = 'scale(0.7)';
+                btn.textContent = '¡Sigue intentando!';
+            }
+        }
+
+        // Event listeners para el botón "No"
+        const noBtns = document.getElementById('no');
+        noBtns.addEventListener('mouseenter', moverNo);
+        noBtns.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moverNo();
+        });
+
+        // Crear corazones flotantes
+        function crearCorazon() {
+            const h = document.createElement('div');
+            h.innerHTML = '❤️';
+            h.className = 'heart';
+            h.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+        setInterval(crearCorazon, 500);
+
+        // Función para crear confeti
+        function crearConfeti() {
+            const colores = ['#ff9a9e', '#fad0c4', '#d63384', '#ff1744', '#ffeb3b', '#4CAF50'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                confetti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+                
+                // Variables CSS para la animación
+                const angle = (Math.PI * 2 * i) / 50;
+                const velocity = 5 + Math.random() * 10;
+                const tx = Math.cos(angle) * velocity * 100;
+                const ty = Math.sin(angle) * velocity * 100;
+                
+                confetti.style.setProperty('--tx', tx + 'px');
+                confetti.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(confetti);
+                
+                // Disparar animación
+                setTimeout(() => confetti.classList.add('animate'), 10);
+                
+                // Limpiar
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+
+        // Función para mostrar mensajes
+        function mostrarMensaje(texto, emoji) {
+            const msg = document.createElement('div');
+            msg.className = 'success-message';
+            msg.textContent = emoji + ' ' + texto + ' ' + emoji;
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 2000);
+        }
+
+        // Evento del botón "Sí"
+        document.getElementById('si').addEventListener('click', () => {
+            crearConfeti();
+            mostrarMensaje('¡Te amo!', '❤️');
+            
+            // Reproducir sonido si quieres (opcional)
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBg==');
+            audio.play().catch(() => {});
+            
+            // Crear más corazones
+            for (let i = 0; i < 10; i++) {
+                setTimeout(crearCorazon, i * 100);
+            }
+        });
+
+        // Crear corazones iniciales
+        
+        for (let i = 0; i < 3; i++) {
+            setTimeout(crearCorazon, i * 500);
+        }
+    </script>
+</body>
+</html>
